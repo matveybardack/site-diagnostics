@@ -97,7 +97,7 @@ class DiagnosisService:
         """Сверяет коды БД, модели и файла порогов. Вызывается при старте.
 
         ModelError: перечисляет все найденные расхождения сразу.
-        DatabaseUnavailableError: БД недоступна (обрабатывается при старте, I-1).
+        DatabaseUnavailableError: БД недоступна.
         """
         if self._reference_repo is None:
             raise RuntimeError("check_consistency() требует reference_repo")
@@ -211,7 +211,7 @@ class DiagnosisService:
         )
 
     def get_request_details(self, request_id: int) -> RequestDetails:
-        """Запрос со всеми вероятностями и пересчитанным пояснением (H-6).
+        """Запрос со всеми вероятностями и пересчитанным пояснением.
 
         Пояснение в БД не хранится. Его пересчитывают по сохранённым симптомам, но
         только если запрос обработан текущей версией модели: иначе пояснение могло

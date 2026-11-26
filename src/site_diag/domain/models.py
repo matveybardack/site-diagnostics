@@ -46,7 +46,7 @@ class DiagnosisResult:
     importance: int  # 1-5
     explanation: tuple[str, ...]  # 0-3 строки
     model_version: str
-    # пары несовместимых симптомов, которые ввёл пользователь (I-3)
+    # пары несовместимых симптомов, которые ввёл пользователь
     conflicts: tuple[tuple[str, str], ...] = ()
 
 
