@@ -7,11 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from pgmpy.factors.discrete import TabularCPD
-
-try:  # pgmpy >= 1.0
-    from pgmpy.models import DiscreteBayesianNetwork as _BayesianModel
-except ImportError:  # более старые версии
-    from pgmpy.models import BayesianNetwork as _BayesianModel
+from pgmpy.models import DiscreteBayesianNetwork as _BayesianModel
 
 from site_diag.exceptions import ModelError
 

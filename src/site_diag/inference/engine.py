@@ -31,7 +31,7 @@ class InferenceEngine:
             n for n in model.nodes() if n != CAUSE_NODE
         )
         # P(симптом = present | причина): нужно, чтобы распознавать невозможное
-        # свидетельство до обращения к pgmpy, поведение которого на нуле зависит от версии
+        # свидетельство до обращения к pgmpy
         self._present: dict[str, dict[str, float]] = {}
         for s in self._symptoms:
             cpd = model.get_cpds(s)
