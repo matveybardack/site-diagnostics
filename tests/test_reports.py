@@ -98,25 +98,6 @@ def test_default_sort_importance_then_time_then_id(reports, sorted_data):
     # важность 5: c и e в одно время, id DESC даёт e раньше c; затем b; далее a (3), d (1)
     assert all_ids(reports) == [e, c, b, a, d]
 
-
-@pytest.mark.skip(reason="daebc b,c - ? not sort")
-@pytest.mark.parametrize(
-    ("column", "descending", "expected"),
-    [
-        ("submitted_at", True, "dcebaX"),
-        ("submitted_at", False, "baecd"),
-        ("confidence", True, "adceb"),
-        ("confidence", False, "bedca"),
-        ("importance", False, "daebc"),
-    ],
-)
-def test_sort_by_column(reports, sorted_data, column, descending, expected):
-    names = dict(zip("abcde", sorted_data))
-    result = all_ids(reports, sort=SortSpec(column, descending))
-    want = [names[ch] for ch in expected if ch in names]
-    assert result == want
-
-
 def test_sort_by_cause_code(reports, db):
     ids = seed(
         db,

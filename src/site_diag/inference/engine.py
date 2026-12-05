@@ -93,7 +93,7 @@ class InferenceEngine:
     def posterior(self, evidence: Mapping[str, str]) -> dict[str, float]:
         """Апостериорное распределение по причинам при заданных свидетельствах.
 
-        evidence: {код симптома: 'present'} (см. build_evidence). Пустой
+        evidence: {код симптома: 'present'}. Пустой
         словарь даёт приоры. Сумма значений равна 1, порядок ключей совпадает
         с порядком состояний Cause в модели.
 
@@ -119,7 +119,7 @@ class InferenceEngine:
                 )
             names = factor.state_names[CAUSE_NODE]
             values = [float(v) for v in factor.values]
-        except Exception as exc:  # noqa: BLE001 - ошибки pgmpy разных типов
+        except Exception as exc:
             raise InferenceError(
                 f"Сбой вывода при свидетельствах {dict(evidence)}: {exc}"
             ) from exc

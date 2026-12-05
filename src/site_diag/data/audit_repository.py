@@ -11,7 +11,7 @@ log = logging.getLogger(__name__)
 
 
 class AuditEvent:
-    """Типы событий журнала (задача 27 из todo.md)."""
+    """Типы событий журнала"""
 
     LOGIN_SUCCESS = "login_success"
     LOGIN_FAILURE = "login_failure"

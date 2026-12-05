@@ -17,7 +17,7 @@ _SORT_COLUMNS = {
     "importance": "r.importance",
 }
 
-DEFAULT_SORT = SortSpec("importance", True)  # важность ↓, затем время ↓
+DEFAULT_SORT = SortSpec("importance", True)
 
 
 def _where(f: ReportFilter) -> tuple[str, list]:
@@ -165,7 +165,7 @@ class ReportQueries:
         return [(r["code"], r["n"]) for r in rows]
 
     def top_important(self, f: ReportFilter, n: int) -> list[RequestRecord]:
-        """Топ-N самых важных поломок: важность ↓, время ↓."""
+        """Топ-N самых важных поломок: важность, время."""
         return self.list_requests(f, DEFAULT_SORT, limit=n, offset=0)
 
     def avg_confidence(self, f: ReportFilter) -> float | None:

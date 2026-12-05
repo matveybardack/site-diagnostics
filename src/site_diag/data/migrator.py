@@ -42,8 +42,6 @@ def discover_migrations(directory: Path) -> list[Migration]:
                 f"Два файла миграции с номером {version}: "
                 f"{found[version].name}, {path.name}"
             )
-        # переводы строк нормализуются, чтобы контрольная сумма
-        # не зависела от Windows/Linux и настройки autocrlf
         text = path.read_bytes().decode("utf-8").replace("\r\n", "\n")
         checksum = hashlib.sha256(text.encode("utf-8")).hexdigest()
         found[version] = Migration(version, path.name, text, checksum)
